@@ -1,0 +1,12 @@
+{
+  "parser": {
+    "url": "assets/workers/parser.abe6342ee37a.js",
+    "integrity": "sha256-q+Y0LuN6YXvWn3fqQJbczCfPpuqtLq8Qahy0PvC1jI4=",
+    "size": 952900
+  },
+  "pdf": {
+    "url": "assets/workers/pdf.57ac882bb7e0.js",
+    "integrity": "sha256-V6yIK7fgCYdbfa8HIbJv88Eq8Lu3oQNG/ewBwH4uiEQ=",
+    "size": 4386881
+  }
+}

@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /acceso/
+Allow: /acceso/$
+Allow: /acceso/index.html$
+Disallow: /medicion/
+Disallow: /downloads/
+Disallow: /demo-data.json
+Sitemap: https://pbis.es/sitemap.xml
