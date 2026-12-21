@@ -71,7 +71,115 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-inner">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="100%" height="100%"
+     style="position:absolute;inset:0;pointer-events:none;z-index:1" class="pbis-navidad">
+  <style>
+    .pbis-navidad .mediana, .pbis-navidad .pequena { display:none }
+    @media (max-width:999px) {
+      .pbis-navidad .grande { display:none }
+      .pbis-navidad .mediana { display:block }
+    }
+    @media (max-width:440px) {
+      .pbis-navidad .mediana { display:none }
+      .pbis-navidad .pequena { display:block }
+    }
+    @media (max-width:760px) {
+      #nav-bola path, #nav-bola ellipse, #nav-bola circle { vector-effect:non-scaling-stroke }
+      #nav-bola path, #nav-bola ellipse { stroke-width:.7 }
+    }
+    @media print { .pbis-navidad { display:none } }
+  </style>
+  <defs>
+    <linearGradient id="nav-oro">
+      <stop stop-color="#92501d"/><stop offset=".25" stop-color="#f8c56d"/>
+      <stop offset=".43" stop-color="#ffecb4"/><stop offset=".72" stop-color="#c88130"/><stop offset="1" stop-color="#8f4318"/>
+    </linearGradient>
+    <radialGradient id="nav-luz">
+      <stop stop-color="#fffef2"/><stop offset=".18" stop-color="#fffbd8" stop-opacity=".96"/>
+      <stop offset=".38" stop-color="#ffce6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffce6b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nav-coral" cx=".28" cy=".2" r=".84">
+      <stop stop-color="#ffa189"/><stop offset=".45" stop-color="#ed7754"/><stop offset=".85" stop-color="#bf4126"/><stop offset="1" stop-color="#9f2d19"/>
+    </radialGradient>
+    <radialGradient id="nav-perla" cx=".34" cy=".26" r=".78">
+      <stop stop-color="#ffffea"/><stop offset=".3" stop-color="#ffce65"/>
+      <stop offset=".74" stop-color="#9d510e"/><stop offset="1" stop-color="#f8c76b"/>
+    </radialGradient>
+    <g id="nav-bombilla">
+      <circle cy="8" r="15" fill="url(#nav-luz)"/>
+      <rect x="-2.6" y="-.7" width="5.2" height="5" rx="1.3" fill="url(#nav-oro)"/>
+      <path d="M-2.2 3.8C-5 7 -3.1 13 0 13S5 7 2.2 3.8Z" fill="#fffef1" stroke="#efb44b" stroke-width=".75"/>
+    </g>
+    <g id="nav-tramo">
+      <path d="M0 -1Q180 56 360 -1" fill="none" stroke="#a51f1d" stroke-width="2.6"/>
+      <path d="M0 -1.5Q180 55.5 360 -1.5" fill="none" stroke="#ef7460" stroke-width=".85"/>
+      <use href="#nav-bombilla" transform="translate(22 5.5) rotate(13)"/>
+      <use href="#nav-bombilla" transform="translate(67 16.3) rotate(6)"/>
+      <use href="#nav-bombilla" transform="translate(112 23.4) rotate(12)"/>
+      <use href="#nav-bombilla" transform="translate(157 27) rotate(-5)"/>
+      <use href="#nav-bombilla" transform="translate(203 27) rotate(7)"/>
+      <use href="#nav-bombilla" transform="translate(248 23.4) rotate(-8)"/>
+      <use href="#nav-bombilla" transform="translate(293 16.3) rotate(-16)"/>
+      <use href="#nav-bombilla" transform="translate(338 5.5) rotate(-13)"/>
+    </g>
+
+    <!-- Hilo de cobre y nodos de la red de PBiS. -->
+    <path id="nav-destello" d="M0 -5Q.5 -.6 4 0Q.5 .6 0 5Q-.5 .6 -4 0Q-.5 -.6 0 -5" fill="url(#nav-oro)"/>
+    <g id="nav-bola" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="none" stroke="#a92519" stroke-width="1.45">
+        <path d="M0 0C-8 -2 -24 -20 -31 -10C-38 2 -24 6 -13 2Q-5 -1 0 0C8 -2 23 -19 30 -10C38 2 24 6 13 2Q5 -1 0 0Z"/>
+        <path d="M0 0C-15 2 -25 14 -42 20M0 0C18 1 27 16 43 20"/>
+        <ellipse cy="2.5" rx="2.3" ry="3.7"/>
+      </g>
+      <rect x="-6" y="5" width="12" height="7.5" rx="1.8" fill="url(#nav-oro)"/>
+      <path d="M-3 8V12M0 8V12M3 8V12" stroke="#a45b20" opacity=".6" stroke-width=".75"/>
+      <g transform="translate(0 62)">
+        <circle r="49.5" fill="#fff5e7" fill-opacity=".72" stroke="#d76b3d" stroke-width=".85"/>
+        <g fill="none" stroke="#e58952" stroke-width=".75">
+          <ellipse rx="47" ry="51" transform="rotate(-32)"/>
+          <ellipse rx="50" ry="36" transform="rotate(18)"/>
+          <ellipse rx="51" ry="32" transform="rotate(-30)"/>
+        </g>
+        <path d="M-49 -1L-30 -35L-7 -28L26 -34L48 -2L25 39L-30 28Z
+                 M-30 -35L-14 -5L-49 -1M-7 -28L-14 -5L-30 28L9 4L-14 -5
+                 M26 -34L9 4L48 -2M9 4L25 39" stroke="#bb3523" fill="none" stroke-width="1.12"/>
+        <g fill="url(#nav-coral)">
+          <circle cx="-30" cy="-35" r="3.9"/><circle cx="26" cy="-34" r="3.1"/>
+          <circle cx="9" cy="4" r="4.6"/><circle cx="-30" cy="28" r="4"/>
+        </g>
+        <g fill="url(#nav-perla)">
+          <circle cx="-49" cy="-1" r="3"/><circle cx="-7" cy="-28" r="2.5"/>
+          <circle cx="48" cy="-2" r="2.8"/><circle cx="25" cy="39" r="3.2"/>
+        </g>
+        <path d="M-14 -12L-12 -7L-6 -7L-11 -3L-9 2L-14 -1L-19 2L-17 -3L-22 -7L-16 -7Z" fill="url(#nav-oro)" stroke="#b86921" stroke-width=".45"/>
+        <use href="#nav-destello" x="-59" y="29"/>
+        <use href="#nav-destello" x="55" y="-39"/>
+        <circle cx="61" cy="-31" r="1.2" fill="#cd9238"/>
+        <circle cx="-61" cy="20" r="1" fill="#cd9238"/>
+      </g>
+    </g>
+  </defs>
+
+  <svg class="grande" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMin meet">
+    <use href="#nav-tramo"/><use href="#nav-tramo" x="360"/><use href="#nav-tramo" x="720"/><use href="#nav-tramo" x="1080"/>
+    <path d="M180 27V74M1260 27V58" fill="none" stroke="#ac241b" stroke-width="1.6"/>
+    <use href="#nav-bola" x="180" y="74"/>
+    <use href="#nav-bola" transform="translate(1260 58) scale(-.87 .87)"/>
+  </svg>
+  <svg class="mediana" viewBox="0 0 1080 145" preserveAspectRatio="xMidYMin meet">
+    <use href="#nav-tramo"/><use href="#nav-tramo" x="360"/><use href="#nav-tramo" x="720"/>
+    <path d="M90 20V53M990 20V46" fill="none" stroke="#ac241b" stroke-width="1.8"/>
+    <use href="#nav-bola" transform="translate(90 53) scale(.72)"/>
+    <use href="#nav-bola" transform="translate(990 46) scale(-.65 .65)"/>
+  </svg>
+  <svg class="pequena" viewBox="0 0 720 112" preserveAspectRatio="xMidYMin meet">
+    <use href="#nav-tramo"/><use href="#nav-tramo" x="360"/>
+    <path d="M90 20V45M630 20V42" fill="none" stroke="#ac241b" stroke-width="2"/>
+    <use href="#nav-bola" transform="translate(90 45) scale(.59)"/>
+    <use href="#nav-bola" transform="translate(630 42) scale(-.54 .54)"/>
+  </svg>
+</svg>
+<div class="hero-inner">
     <h1>Tu centro puede mejorar el <em>clima de convivencia</em> y anticiparse a las situaciones de riesgo</h1>
     <p class="hero-sub">Una herramienta no intrusiva que, a partir de las relaciones dentro del aula, hace visible cómo conviven tus estudiantes y dónde conviene poner atención a tiempo.</p>
     <div class="hero-cta"><a href="demo/" class="btn btn-primary">¿Quieres ver cómo funciona? Pulsa aquí →</a></div>
